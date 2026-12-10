@@ -9,17 +9,6 @@ document.getElementById("ano").textContent = new Date().getFullYear();
 let numeroWhatsappAtivo = typeof NUMERO_WHATSAPP !== "undefined" ? NUMERO_WHATSAPP : "";
 document.getElementById("linkWhatsappTopo").href = `https://wa.me/${numeroWhatsappAtivo}`;
 
-const API_NUMERO_WHATSAPP = "https://167-99-150-99.sslip.io/api/numero-whatsapp";
-fetch(API_NUMERO_WHATSAPP)
-  .then((resp) => (resp.ok ? resp.json() : null))
-  .then((dados) => {
-    if (dados && dados.numeroWhatsapp) {
-      numeroWhatsappAtivo = dados.numeroWhatsapp;
-      document.getElementById("linkWhatsappTopo").href = `https://wa.me/${numeroWhatsappAtivo}`;
-    }
-  })
-  .catch((erro) => console.warn("Não foi possível carregar o número do WhatsApp do servidor, usando o fixo:", erro));
-
 const modalFundo = document.getElementById("modalFundo");
 const modalPerfume = document.getElementById("modalPerfume");
 const inputNome = document.getElementById("inputNome");
@@ -51,19 +40,8 @@ function resolverImagem(src) {
   return PASTA_IMAGENS + src;
 }
 
-const API_PERFUMES = "https://167-99-150-99.sslip.io/api/perfumes";
-
 async function carregarPerfumes() {
-  try {
-    const resp = await fetch(API_PERFUMES);
-    if (resp.ok) {
-      const lista = await resp.json();
-      if (Array.isArray(lista) && lista.length > 0) return lista.map(normalizarImagem);
-    }
-  } catch (erro) {
-    console.warn("Não foi possível carregar o catálogo do servidor, usando cópia local:", erro);
-  }
-  // fallback: catálogo embutido no arquivo perfumes.js (usado se a API estiver fora do ar)
+  // catálogo embutido neste repositório (EDICAO/perfumes.js) — sem servidor por trás
   return typeof PERFUMES !== "undefined" ? PERFUMES.map(normalizarImagem) : [];
 }
 
